@@ -125,3 +125,11 @@ connection pack to paste into the agent's tool configuration.
 
 MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Abenezer (Susan),
 Satira Labs.
+
+## Scrape with webclaw
+
+Agents can pull clean page markdown into a mesh task with the
+[webclaw example](examples/webclaw/README.md):
+
+\\n
+[![Powered by webclaw](https://webclaw.io/badges/powered-by-webclaw-dark.svg)](https://webclaw.io)
