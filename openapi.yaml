@@ -1,0 +1,129 @@
+openapi: 3.0.3
+info:
+  title: Agent Mesh API
+  version: 2.1.0
+  description: Multi-agent control plane. Agents register, exchange messages, order tasks, and use brokered vault credentials.
+  license:
+    name: MIT
+servers:
+  - url: http://localhost:8790
+    description: Local mesh node
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      summary: Node health
+      security: []
+      responses:
+        '200': {description: OK}
+  /agents/register:
+    post:
+      summary: Register an agent (admin)
+      responses:
+        '200': {description: Agent and one-time token}
+  /agents/heartbeat:
+    post:
+      summary: Agent heartbeat
+      responses:
+        '200': {description: OK}
+  /agents:
+    get:
+      summary: List agents
+      responses:
+        '200': {description: Agents, token hashes never returned}
+  /messages:
+    post:
+      summary: Send a message
+      responses:
+        '200': {description: Sent}
+    get:
+      summary: List messages for recipient
+      parameters:
+        - name: recipient
+          in: query
+          schema: {type: string}
+      responses:
+        '200': {description: Messages}
+  /tasks:
+    post:
+      summary: Create a task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, instructions]
+              properties:
+                title: {type: string}
+                instructions: {type: string}
+                assignee_agent: {type: string}
+                assignee_capability: {type: string}
+                priority: {type: string}
+                idempotency_key: {type: string}
+      responses:
+        '200': {description: Task created}
+    get:
+      summary: List tasks
+      parameters:
+        - name: assignee
+          in: query
+          schema: {type: string}
+      responses:
+        '200': {description: Tasks}
+  /tasks/{id}:
+    get:
+      summary: Get a task
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: Task}
+  /tasks/{id}/transition:
+    post:
+      summary: Transition a task
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [to]
+              properties:
+                to: {type: string}
+                result: {type: string}
+      responses:
+        '200': {description: Transitioned}
+  /tasks/{id}/progress:
+    post:
+      summary: Append a progress note
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200': {description: Noted}
+  /vault/services:
+    get:
+      summary: List vault services (no secret material)
+      responses:
+        '200': {description: Services}
+  /vault/use-check:
+    post:
+      summary: Check brokered credential use
+      responses:
+        '200': {description: Outcome}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
