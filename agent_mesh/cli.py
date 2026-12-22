@@ -89,11 +89,15 @@ def cmd_broker(args):
         run_broker(host=args.host, port=args.port, secrets_path=args.secrets_path)
     elif args.action == "approve":
         import urllib.request
+        import urllib.error
         url = f"http://127.0.0.1:{args.port}/approval/approve/{args.request_id}"
         req = urllib.request.Request(url, method="POST")
         try:
             with urllib.request.urlopen(req) as resp:
                 print(f"Approved request {args.request_id}: {resp.read().decode()}")
+        except urllib.error.HTTPError as e:
+            e.close()
+            print(f"Approval failed: HTTP {e.code}")
         except Exception as e:
             print(f"Approval failed: {e}")
 

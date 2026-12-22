@@ -34,6 +34,7 @@ class MeshClient:
                 return json.loads(resp.read() or b"{}")
         except urllib.error.HTTPError as exc:
             raw = exc.read()
+            exc.close()
             try:
                 parsed = json.loads(raw or b"{}")
             except Exception:
