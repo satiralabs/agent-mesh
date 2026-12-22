@@ -368,6 +368,7 @@ class Node:
                 out = json.loads(resp.read() or b"{}")
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode(errors="replace")[:200]
+            exc.close()
             raise ValueError(
                 f"pairing refused by peer (HTTP {exc.code}): {detail}")
         self.peers.add_peer(out["node_id"], out.get("name", ""), peer_url,

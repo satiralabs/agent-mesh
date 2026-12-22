@@ -185,6 +185,25 @@ class TestAuth(NodeFixture):
             bad.list_tasks()
         self.assertEqual(ctx2.exception.status, 401)
 
+    def test_httperror_response_is_closed(self):
+        """Prove that HTTPError responses are closed after reading, so no
+        ResourceWarning 'Implicitly cleaning up HTTPError' is emitted."""
+        import warnings
+
+        # Capture all warnings during the test
+        with warnings.catch_warnings(record=True) as w:
+            warnings.simplefilter("always")
+            # This request has no auth, so the server returns 401 (HTTPError).
+            anon = MeshClient(self.base)  # no token at all
+            try:
+                anon.list_agents()
+            except MeshError:
+                pass
+            # Check that no HTTPError ResourceWarning was emitted
+            http_warnings = [x for x in w if "Implicitly cleaning up HTTPError" in str(x.message)]
+            self.assertEqual(http_warnings, [],
+                             f"HTTPError not closed: {http_warnings}")
+
     def test_agent_cannot_do_admin_actions(self):
         with self.assertRaises(MeshError) as ctx:
             self.a.vault_add_service(service="evil", secret="x")

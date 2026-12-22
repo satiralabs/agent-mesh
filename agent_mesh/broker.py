@@ -263,6 +263,7 @@ class BrokerHandler(http.server.BaseHTTPRequestHandler):
 
         except urllib.error.HTTPError as e:
             err_data = e.read()
+            e.close()
             write_audit_log({
                 "event": "PROXY_UPSTREAM_ERROR",
                 "service": service_name,
