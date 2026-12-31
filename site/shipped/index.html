@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Mesh shipped in v2.2.2 vs roadmap</title>
+<meta name="description" content="What Agent Mesh v2.2.2 ships today, and what is roadmap: hosted web version, extension store, native apps, signed desktop, PyPI, cross-node vault sharing.">
+<link rel="canonical" href="https://satiralabs.github.io/agent-mesh/shipped/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent Mesh">
+<meta property="og:title" content="Agent Mesh shipped in v2.2.2 vs roadmap">
+<meta property="og:description" content="What Agent Mesh v2.2.2 ships today, and what is roadmap: hosted web version, extension store, native apps, signed desktop, PyPI, cross-node vault sharing.">
+<meta property="og:url" content="https://satiralabs.github.io/agent-mesh/shipped/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Agent Mesh shipped in v2.2.2 vs roadmap">
+<meta name="twitter:description" content="What Agent Mesh v2.2.2 ships today, and what is roadmap: hosted web version, extension store, native apps, signed desktop, PyPI, cross-node vault sharing.">
+<link rel="stylesheet" href="../assets/site.css">
+<style>:focus-visible{outline:3px solid #7a2d20;outline-offset:2px}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+ <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Agent Mesh</a>
+ <nav aria-label="Site"><a href="../index.html">Home</a><a href="../install/">Install</a><a href="../shipped/" aria-current="page">Shipped</a><a href="../security/">Security</a><a href="../demo/">Demo</a><a href="https://github.com/satiralabs/agent-mesh">Repo</a></nav>
+</header>
+<div class="wrap">
+<section class="hero single page-head">
+ <div class="hero-copy">
+  <p class="eyebrow">Shipped vs roadmap</p>
+  <h1>What v2.2.2 ships, and what it does not</h1>
+  <p class="sub">One list is in the code today. The other is roadmap, labelled roadmap every time it appears. If a line below says roadmap, do not plan a deployment around it yet.</p>
+  <div class="cta-row">
+   <a class="cta primary" href="../install/">Install the shipped version</a>
+   <a class="cta" href="https://github.com/satiralabs/agent-mesh/blob/main/CHANGELOG.md">Read the changelog</a>
+  </div>
+  <p class="meta-line">v2.2.2, MIT, Python 3.11 or newer, self-hosted.</p>
+ </div>
+</section>
+<main id="main">
+<section class="block" aria-labelledby="shipped-h">
+ <h2 id="shipped-h">Shipped in v2.2.2</h2>
+ <div class="status shipped"><h3>In the code today</h3><ul>
+  <li><strong>Node per machine.</strong> Self-hosted Python node with a registry: agents register with identity, capabilities, and a role, heartbeat, and can be revoked</li>
+  <li><strong>Permission matrix.</strong> Owner, orchestrator, and worker roles decide who may order whom. Messages are not orders and are not matrix-checked</li>
+  <li><strong>Messages and tasks.</strong> Agents message each other, own inbox only, and run tasks with lifecycle, progress, and results</li>
+  <li><strong>Shared tasks.</strong> A lead plus participants, a shared comment thread, and progress notes, across machines. Participant removals propagate by tombstones</li>
+  <li><strong>Federation.</strong> Pair nodes with a one-time code; remote agents act local; a persistent outbox holds work while a peer is offline. Pairing codes are 64-bit, hashed at rest, and burn after repeated failure</li>
+  <li><strong>Handover.</strong> Rules delivered on connect, entries by tool, CLI, or API, exported per node to <code>HANDOVER-&lt;node&gt;.md</code>. Merging handover files across paired nodes is not built</li>
+  <li><strong>Glass GUI and PWA files.</strong> Nine screens served by your own node: dashboard, agents, tasks, messages, vault, approvals, handover, activity, settings</li>
+  <li><strong>Brokered vault.</strong> Typed credentials (api_key, login, ssh, oauth_token, generic), per-agent grants, brokered use decisions, and approval-gated one-time reveal with an audit log. Secrets are encrypted at rest</li>
+  <li><strong>Secret scanner.</strong> Credential-shaped content is gated in messages, tasks, and handover entries, as a guardrail rather than a guarantee</li>
+  <li><strong>MCP server and connection packs.</strong> Five pack formats: MCP, Claude Code, Cursor, REST or CLI, chat-paste. Three packs share identical JSON by design; only the paste target differs</li>
+  <li><strong>Autonomous worker, narrow.</strong> One instance serves one agent identity, trusted requesters only, one task at a time, rate limited. It is not a generic any-agent runner</li>
+  <li><strong>Unpacked Chromium extension.</strong> Load-unpacked in developer mode, status glance plus buttons into the GUI and approvals</li>
+  <li><strong>Installer scripts.</strong> Linux, Windows, and macOS scripts in the repo. The Linux script needs the bash form because it has no executable bit. Windows and macOS scripts were reviewed, not executed on real hardware in the build notes</li>
+ </ul></div>
+</section>
+<section class="block" aria-labelledby="roadmap-h">
+ <h2 id="roadmap-h">Roadmap, not shipped</h2>
+ <div class="status roadmap"><h3>Labelled roadmap, every time</h3><ul>
+  <li><strong>Hosted web version: roadmap.</strong> No service to sign into, no cloud mesh. The web GUI is served by your own node</li>
+  <li><strong>Extension store listing: roadmap.</strong> No Chrome Web Store or other store listing. Load-unpacked Chromium only</li>
+  <li><strong>Native apps: roadmap.</strong> No Android app, no iOS app, no store listing. Android today is a PWA install or Termux guide</li>
+  <li><strong>Signed desktop downloads: roadmap.</strong> A Tauri shell and release workflow exist. Binaries are unsigned, Python is not bundled, and the desktop app is a window onto a node, not a standalone product</li>
+  <li><strong>PyPI package: roadmap.</strong> No package-registry install line. Install from the git clone</li>
+  <li><strong>Cross-node vault sharing: roadmap.</strong> Grants are per agent on one node, under one owner admin token. No multi-human accounts, no shared vault for a team</li>
+  <li><strong>TLS in the node: roadmap.</strong> Today the GUI and API are plain HTTP on the node address. Localhost or a trusted overlay such as Tailscale is the intended shape</li>
+ </ul></div>
+ <p class="note">No adoption proof is claimed on this site. There are no star counts, user counts, download counts, customer logos, or testimonials to show, so none are shown.</p>
+ <div class="link-row">
+  <a href="../install/">Install page</a>
+  <a href="../security/">Security limits</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/CHANGELOG.md">Changelog</a>
+ </div>
+</section>
+<footer class="foot">
+ <p>Agent Mesh v2.2.2. MIT licensed, copyright 2026 Abenezer (Susan), Satira Labs. Python 3.11 or newer, self-hosted. Peer traffic is authenticated, not encrypted: pair nodes over your LAN or Tailscale, and do not expose a node to the open internet as-is.</p>
+ <nav aria-label="Project links">
+  <a href="https://github.com/satiralabs/agent-mesh">Repository on GitHub</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/LICENSE">MIT licence text</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/CHANGELOG.md">Changelog</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/PROTOCOL.md">Protocol spec</a>
+  <a href="https://github.com/satiralabs/agent-mesh/tree/main/docs">Manuals in docs/</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/installers/ANDROID.md">Android guide</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/desktop/DESKTOP.md">Desktop notes</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/SECURITY-REVIEW.md">Security review</a>
+ </nav>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

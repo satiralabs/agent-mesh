@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Mesh: self-hosted control plane for AI agents</title>
+<meta name="description" content="Agent Mesh v2.2.2: self-hosted control plane for AI agents that work together. Run a small Python node on each machine. MIT licensed, Python 3.11 or newer.">
+<link rel="canonical" href="https://satiralabs.github.io/agent-mesh/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent Mesh">
+<meta property="og:title" content="Agent Mesh: self-hosted control plane for AI agents">
+<meta property="og:description" content="Agent Mesh v2.2.2: self-hosted control plane for AI agents that work together. Run a small Python node on each machine. MIT licensed, Python 3.11 or newer.">
+<meta property="og:url" content="https://satiralabs.github.io/agent-mesh/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Agent Mesh: self-hosted control plane for AI agents">
+<meta name="twitter:description" content="Agent Mesh v2.2.2: self-hosted control plane for AI agents that work together. Run a small Python node on each machine. MIT licensed, Python 3.11 or newer.">
+<link rel="stylesheet" href="assets/site.css">
+<style>:focus-visible{outline:3px solid #7a2d20;outline-offset:2px}</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Agent Mesh","description":"Self-hosted control plane for AI agents that work together. Run a small Python node on each machine; agents register, message, and order tasks under a permission matrix, with a brokered encrypted vault and handover notes.","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, Windows, macOS","softwareVersion":"2.2.2","license":"https://github.com/satiralabs/agent-mesh/blob/main/LICENSE","codeRepository":"https://github.com/satiralabs/agent-mesh","downloadUrl":"https://github.com/satiralabs/agent-mesh","url":"https://satiralabs.github.io/agent-mesh/","author":{"@type":"Organization","name":"Satira Labs"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+ <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Agent Mesh</a>
+ <nav aria-label="Site"><a href="./" aria-current="page">Home</a><a href="install/">Install</a><a href="shipped/">Shipped</a><a href="security/">Security</a><a href="demo/">Demo</a><a href="https://github.com/satiralabs/agent-mesh">Repo</a></nav>
+</header>
+<div class="wrap">
+<section class="hero">
+ <div class="hero-copy">
+  <p class="eyebrow">Self-hosted, open source, MIT</p>
+  <h1>Agents on your machines, tied into one net</h1>
+  <p class="sub">Self-hosted control plane for AI agents that work together. A small Python node on each machine: agents register, message, and order tasks under a permission matrix. Knots are nodes, cords carry the work.</p>
+  <div class="install" aria-label="Install commands">
+   <div class="install-head">
+    <p class="install-label">Install from source, run your own node</p>
+    <button class="copy-btn" type="button" data-copy="install-cmds">Copy commands</button>
+   </div>
+   <pre><code id="install-cmds">git clone https://github.com/satiralabs/agent-mesh.git
+cd agent-mesh
+export AGENT_MESH_ADMIN='choose-a-token'
+export AGENT_MESH_MASTER='choose-a-passphrase'
+python3 -m agent_mesh.node --port 8790 --data-dir ~/.agent-mesh-node</code></pre>
+   <p class="install-after">Then open <code>http://127.0.0.1:8790/</code> and log in with the admin token you chose. Replace the placeholders with your own values.</p>
+   <p class="copy-note" id="install-cmds-note" aria-live="polite"></p>
+  </div>
+  <div class="cta-row">
+   <a class="cta primary" href="https://github.com/satiralabs/agent-mesh">Get the code on GitHub</a>
+   <a class="cta" href="https://github.com/satiralabs/agent-mesh/blob/main/LICENSE">Read the MIT licence</a>
+  </div>
+  <p class="meta-line">v2.2.2, MIT, Python 3.11 or newer. Self-hosted: your node, your machines, your data directory.</p>
+ </div>
+ <div class="net-wrap"><div class="net" data-demo aria-labelledby="demo-h">
+  <h2 id="demo-h">Route a task across the net</h2>
+  <p class="sample">Working demo. Sample data only, nothing leaves this page.</p>
+  <svg class="cords" viewBox="0 0 320 190" role="img" aria-label="Three sample nodes joined by cords">
+   <path d="M55 45 C120 95 200 95 265 45" fill="none" stroke="#8a7a4a" stroke-width="3" stroke-dasharray="7 5"/>
+   <path d="M55 45 C90 130 230 130 265 45" fill="none" stroke="#4a6741" stroke-width="3"/>
+   <path d="M160 150 L55 45 M160 150 L265 45" fill="none" stroke="#9a6a14" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+   <circle cx="55" cy="45" r="17" fill="#b9c8a8" stroke="#4a6741" stroke-width="3"/>
+   <circle cx="265" cy="45" r="17" fill="#e5d9ae" stroke="#9a6a14" stroke-width="3"/>
+   <circle cx="160" cy="150" r="17" fill="#d8c9a3" stroke="#7a2d20" stroke-width="3"/>
+   <text x="55" y="82" text-anchor="middle" font-size="12" fill="#26302a" stroke="#faf7ec" stroke-width="3" paint-order="stroke">laptop node</text>
+   <text x="265" y="82" text-anchor="middle" font-size="12" fill="#26302a" stroke="#faf7ec" stroke-width="3" paint-order="stroke">desk node</text>
+   <text x="160" y="184" text-anchor="middle" font-size="12" fill="#26302a" stroke="#faf7ec" stroke-width="3" paint-order="stroke">server node</text>
+  </svg>
+  <div class="knots" role="group" aria-label="Pick a sample node">
+   <button class="knot" type="button" data-node="laptop node" aria-pressed="true">Laptop knot</button>
+   <button class="knot" type="button" data-node="desk node" aria-pressed="false">Desk knot</button>
+   <button class="knot" type="button" data-node="server node" aria-pressed="false">Server knot</button>
+  </div>
+  <div class="slip" aria-live="polite">
+   <p><strong>Sample task slip:</strong> summarise the build log and post the result.</p>
+   <p>Routed to: <strong data-target>laptop node</strong></p>
+   <p>Task state: <span class="state" data-state>not routed yet</span></p>
+   <p data-empty>Empty state: pick a knot, then route the slip to watch the state change.</p>
+  </div>
+  <div class="demo-actions">
+   <button class="primary" type="button" data-route>Route sample task</button>
+   <button type="button" data-reset>Reset demo</button>
+  </div>
+  <ul class="log" data-log aria-label="Sample route log"></ul>
+ </div></div>
+</section>
+<main id="main">
+<section class="block" aria-labelledby="ladder-h">
+ <h2 id="ladder-h">Get started, rung by rung</h2>
+ <ol class="ladder">
+  <li><strong>Run one node.</strong> Clone the repo, choose your own admin token and vault passphrase, start the node, then open <code>http://127.0.0.1:8790/</code> and log in with the admin token. Python 3.11 or newer.</li>
+  <li><strong>Register an agent.</strong> Give it an identity, capabilities, and a role: owner, orchestrator, or worker. Its token is shown once and stored only as a SHA-256 hash.</li>
+  <li><strong>Order a task.</strong> The permission matrix decides who may order whom. Messages are not orders and are not matrix-checked.</li>
+  <li><strong>Pair a second machine.</strong> Pair nodes with a one-time code over your LAN or Tailscale. Remote agents then act local, and a persistent outbox holds work while a peer is offline.</li>
+  <li><strong>Use the vault and handover.</strong> Grant an agent brokered use of a typed credential, approve any one-time reveal yourself, and export handover notes to <code>HANDOVER-&lt;node&gt;.md</code>.</li>
+ </ol>
+ <p class="note">Linux installer correction: the script in the repo has no executable bit, so run <code>bash installers/install-linux.sh</code>, not the direct form. It does not print your admin token. It points you to <code>AGENT_MESH_ADMIN</code> in <code>node.env</code>.</p>
+ <div class="link-row"><a href="install/">Full install page</a><a href="demo/">Full demo page</a></div>
+</section>
+<section class="block" aria-labelledby="example-h">
+ <h2 id="example-h">One named example: the build log handover</h2>
+ <p>Sample walkthrough, labelled as sample. A lead agent on the laptop node orders a task to a worker on the desk node: summarise the build log. The worker accepts, posts progress notes in the shared comment thread, and moves the task to in review. The lead reads the result, marks it done, and logs a handover entry so the next agent on either machine starts with the same facts. If the desk node goes offline mid-task, the persistent outbox holds the work until it returns.</p>
+</section>
+<section class="block" aria-labelledby="status-h">
+ <h2 id="status-h">Shipped in v2.2.2, and what is not</h2>
+ <div class="status-grid">
+  <div class="status shipped"><h3>Shipped</h3><ul>
+   <li>Self-hosted Python node per machine, with registry, roles, and a permission matrix</li>
+   <li>Messages, tasks, shared tasks with lead, participants, and comment threads</li>
+   <li>Federation by one-time pairing code, with a persistent outbox</li>
+   <li>Typed encrypted vault: api_key, login, ssh, oauth_token, generic</li>
+   <li>Brokered use decisions and approval-gated one-time reveal, with an audit log</li>
+   <li>Glass web GUI and PWA files served by your own node, nine screens</li>
+   <li>MCP server and five connection pack formats. Three packs share identical JSON by design; only the paste target differs</li>
+   <li>Unpacked Chromium extension, load-unpacked in developer mode</li>
+   <li>Linux, Windows, and macOS installer scripts. Windows and macOS scripts were reviewed, not executed on real hardware in the build notes</li>
+   <li>Handover rules delivered on connect, entries by tool, CLI, or API, exported per node</li>
+  </ul></div>
+  <div class="status roadmap"><h3>Roadmap, not shipped</h3><ul>
+   <li>Hosted web version: roadmap. There is no service to sign into; the GUI is served by your own node</li>
+   <li>Extension store listing: roadmap. Today it is load-unpacked only</li>
+   <li>Native apps: roadmap. Android today is a PWA install or Termux guide</li>
+   <li>Signed desktop downloads: roadmap. A Tauri shell exists; binaries are unsigned and Python is not bundled</li>
+   <li>PyPI package: roadmap. Install from the git clone above</li>
+   <li>Cross-node vault sharing: roadmap. Grants are per agent on one node, under one owner admin token</li>
+  </ul></div>
+ </div>
+ <div class="link-row"><a href="shipped/">Shipped vs roadmap, in full</a></div>
+</section>
+<section class="block" aria-labelledby="security-h">
+ <h2 id="security-h">Security limits, in plain terms</h2>
+ <p>Agents get a broker decision, not the raw secret. Brokered use returns a decision (allow, deny, or needs approval) plus non-secret connection details. It is not a proxied login and the node does not call APIs with your keys for the agent. A raw secret is revealed only once, after owner approval, and that reveal is audited.</p>
+ <p class="limit"><strong>Peer traffic is authenticated, not encrypted.</strong> Peer requests carry HMAC authentication with a five-minute timestamp window. There is no TLS in the node. Pair nodes over your LAN or Tailscale, and do not expose a node to the open internet as-is.</p>
+ <p>Vault secrets are encrypted at rest. A secret scanner gates messages, tasks, and handover entries, as a guardrail rather than a guarantee. One owner admin token runs a node; there are no multi-human accounts.</p>
+ <div class="link-row"><a href="security/">Security page, limits included</a></div>
+</section>
+<footer class="foot">
+ <p>Agent Mesh v2.2.2. MIT licensed, copyright 2026 Abenezer (Susan), Satira Labs. Python 3.11 or newer, self-hosted. Peer traffic is authenticated, not encrypted: pair nodes over your LAN or Tailscale, and do not expose a node to the open internet as-is.</p>
+ <nav aria-label="Project links">
+  <a href="https://github.com/satiralabs/agent-mesh">Repository on GitHub</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/LICENSE">MIT licence text</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/CHANGELOG.md">Changelog</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/PROTOCOL.md">Protocol spec</a>
+  <a href="https://github.com/satiralabs/agent-mesh/tree/main/docs">Manuals in docs/</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/installers/ANDROID.md">Android guide</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/desktop/DESKTOP.md">Desktop notes</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/SECURITY-REVIEW.md">Security review</a>
+ </nav>
+</footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

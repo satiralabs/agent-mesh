@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Agent Mesh: run your own node</title>
+<meta name="description" content="Install Agent Mesh v2.2.2 from source: git clone, choose your own admin token and vault passphrase, run the Python node on 127.0.0.1:8790. Linux installer correction included.">
+<link rel="canonical" href="https://satiralabs.github.io/agent-mesh/install/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent Mesh">
+<meta property="og:title" content="Install Agent Mesh: run your own node">
+<meta property="og:description" content="Install Agent Mesh v2.2.2 from source: git clone, choose your own admin token and vault passphrase, run the Python node on 127.0.0.1:8790. Linux installer correction included.">
+<meta property="og:url" content="https://satiralabs.github.io/agent-mesh/install/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Install Agent Mesh: run your own node">
+<meta name="twitter:description" content="Install Agent Mesh v2.2.2 from source: git clone, choose your own admin token and vault passphrase, run the Python node on 127.0.0.1:8790. Linux installer correction included.">
+<link rel="stylesheet" href="../assets/site.css">
+<style>:focus-visible{outline:3px solid #7a2d20;outline-offset:2px}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+ <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Agent Mesh</a>
+ <nav aria-label="Site"><a href="../index.html">Home</a><a href="../install/" aria-current="page">Install</a><a href="../shipped/">Shipped</a><a href="../security/">Security</a><a href="../demo/">Demo</a><a href="https://github.com/satiralabs/agent-mesh">Repo</a></nav>
+</header>
+<div class="wrap">
+<section class="hero single page-head">
+ <div class="hero-copy">
+  <p class="eyebrow">Install, v2.2.2, MIT</p>
+  <h1>Run your own node</h1>
+  <p class="sub">Agent Mesh is self-hosted. There is no hosted service to sign into and no package registry install. You clone the repo, choose your own secrets, and run a small Python node on each machine. Python 3.11 or newer, standard library first.</p>
+  <div class="install" aria-label="Install commands">
+   <div class="install-head">
+    <p class="install-label">Install from source, run your own node</p>
+    <button class="copy-btn" type="button" data-copy="install-cmds">Copy commands</button>
+   </div>
+   <pre><code id="install-cmds">git clone https://github.com/satiralabs/agent-mesh.git
+cd agent-mesh
+export AGENT_MESH_ADMIN='choose-a-token'
+export AGENT_MESH_MASTER='choose-a-passphrase'
+python3 -m agent_mesh.node --port 8790 --data-dir ~/.agent-mesh-node</code></pre>
+   <p class="install-after">Then open <code>http://127.0.0.1:8790/</code> and log in with the admin token you chose. Replace the placeholders with your own values.</p>
+   <p class="copy-note" id="install-cmds-note" aria-live="polite"></p>
+  </div>
+  <div class="cta-row">
+   <a class="cta primary" href="https://github.com/satiralabs/agent-mesh">Get the code on GitHub</a>
+   <a class="cta" href="https://github.com/satiralabs/agent-mesh/blob/main/LICENSE">Read the MIT licence</a>
+  </div>
+  <p class="meta-line">Node defaults: host 127.0.0.1, port 8790. AGENT_MESH_ADMIN is required. The vault passphrase comes from AGENT_MESH_MASTER, a key file, or an argument.</p>
+ </div>
+</section>
+<main id="main">
+<section class="block" aria-labelledby="first-h">
+ <h2 id="first-h">First run</h2>
+ <ol class="ladder">
+  <li><strong>Start the node</strong> with the commands above. It serves the glass web GUI and the API on <code>http://127.0.0.1:8790/</code>.</li>
+  <li><strong>Log in</strong> with the admin token you chose in <code>AGENT_MESH_ADMIN</code>. One owner admin token runs a node; there are no multi-human accounts.</li>
+  <li><strong>Register an agent</strong> with an identity, capabilities, and a role: owner, orchestrator, or worker. Its token is shown once and stored only as a SHA-256 hash. You can revoke or disconnect an agent.</li>
+  <li><strong>Connect your agent tool</strong> with one of the five connection pack formats: MCP, Claude Code, Cursor, REST or CLI, and chat-paste. Three of the packs share identical JSON by design; only the paste target differs.</li>
+  <li><strong>Pair a second machine</strong> with a one-time pairing code, over your LAN or Tailscale only. Peer traffic is authenticated, not encrypted, and there is no TLS in the node.</li>
+ </ol>
+</section>
+<section class="block" aria-labelledby="linux-h">
+ <h2 id="linux-h">Linux installer, corrected</h2>
+ <p>The Linux installer script exists in the repo but arrived without the executable bit, so the direct form fails with permission denied. Run it through bash instead:</p>
+ <div class="install" aria-label="Linux installer command">
+  <div class="install-head">
+   <p class="install-label">Linux, systemd user service</p>
+   <button class="copy-btn" type="button" data-copy="linux-cmds">Copy commands</button>
+  </div>
+  <pre><code id="linux-cmds">bash installers/install-linux.sh</code></pre>
+  <p class="install-after">It needs python3 and systemd --user, no sudo for the install itself. It creates <code>~/.agent-mesh-node/node.env</code> at 0600 once and keeps it on re-run, writes a systemd --user unit and a desktop launcher, enables and restarts the service, and checks the health endpoint. It does not print your admin token: read <code>AGENT_MESH_ADMIN</code> from <code>node.env</code>. Boot before login may still need one <code>sudo loginctl enable-linger</code> call by you.</p>
+  <p class="copy-note" id="linux-cmds-note" aria-live="polite"></p>
+ </div>
+</section>
+<section class="block" aria-labelledby="other-h">
+ <h2 id="other-h">Other platforms, honest status</h2>
+ <div class="status-grid">
+  <div class="status shipped"><h3>Scripts in the repo</h3><ul>
+   <li>macOS: <code>installers/install-macos.sh</code>, a launchd agent, no sudo, idempotent env file. Reviewed, not executed on a Mac in the build notes</li>
+   <li>Windows: <code>installers/install-windows.ps1</code>, a logon Scheduled Task, no admin rights. Syntax-reviewed only, not executed in the build notes</li>
+   <li>Android: a guide, not an app. Install the node GUI as a PWA from Chrome, or run the full node under Termux</li>
+   <li>Chromium extension: Manifest V3, load-unpacked in developer mode. Status glance plus buttons into the GUI and approvals; it does not approve inside the popup</li>
+  </ul></div>
+  <div class="status roadmap"><h3>Roadmap, not shipped</h3><ul>
+   <li>PyPI package: roadmap. There is no package-registry install line; clone the repo</li>
+   <li>Extension store listing: roadmap. Load-unpacked only today</li>
+   <li>Native apps: roadmap. No Android or iOS app, no store listing</li>
+   <li>Signed desktop downloads: roadmap. A Tauri shell exists; binaries are unsigned, Python is not bundled, and the desktop app is a window onto a node</li>
+   <li>Hosted web version: roadmap. The GUI is served by your own node</li>
+  </ul></div>
+ </div>
+ <div class="link-row">
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/installers/ANDROID.md">Android guide</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/desktop/DESKTOP.md">Desktop notes</a>
+  <a href="../shipped/">Shipped vs roadmap</a>
+ </div>
+</section>
+<section class="block" aria-labelledby="docs-h">
+ <h2 id="docs-h">Manuals and spec</h2>
+ <p>The repo docs/ folder holds the manuals. The protocol spec is versioned in PROTOCOL.md, and every release is listed in the changelog. Read those before you pair nodes across machines.</p>
+ <div class="link-row">
+  <a href="https://github.com/satiralabs/agent-mesh/tree/main/docs">Manuals in docs/</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/PROTOCOL.md">Protocol spec</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/CHANGELOG.md">Changelog</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/LICENSE">MIT licence text</a>
+ </div>
+</section>
+<footer class="foot">
+ <p>Agent Mesh v2.2.2. MIT licensed, copyright 2026 Abenezer (Susan), Satira Labs. Python 3.11 or newer, self-hosted. Peer traffic is authenticated, not encrypted: pair nodes over your LAN or Tailscale, and do not expose a node to the open internet as-is.</p>
+ <nav aria-label="Project links">
+  <a href="https://github.com/satiralabs/agent-mesh">Repository on GitHub</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/LICENSE">MIT licence text</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/CHANGELOG.md">Changelog</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/PROTOCOL.md">Protocol spec</a>
+  <a href="https://github.com/satiralabs/agent-mesh/tree/main/docs">Manuals in docs/</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/installers/ANDROID.md">Android guide</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/desktop/DESKTOP.md">Desktop notes</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/SECURITY-REVIEW.md">Security review</a>
+ </nav>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

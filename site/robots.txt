@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://satiralabs.github.io/agent-mesh/sitemap.xml

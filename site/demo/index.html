@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Mesh demo: route a sample task to DONE</title>
+<meta name="description" content="Working sample demo: pick a glass knot, route a labelled sample task across the cords, and watch SENT, ACCEPTED, IN PROGRESS, IN REVIEW, DONE. Sample data only.">
+<link rel="canonical" href="https://satiralabs.github.io/agent-mesh/demo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent Mesh">
+<meta property="og:title" content="Agent Mesh demo: route a sample task to DONE">
+<meta property="og:description" content="Working sample demo: pick a glass knot, route a labelled sample task across the cords, and watch SENT, ACCEPTED, IN PROGRESS, IN REVIEW, DONE. Sample data only.">
+<meta property="og:url" content="https://satiralabs.github.io/agent-mesh/demo/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Agent Mesh demo: route a sample task to DONE">
+<meta name="twitter:description" content="Working sample demo: pick a glass knot, route a labelled sample task across the cords, and watch SENT, ACCEPTED, IN PROGRESS, IN REVIEW, DONE. Sample data only.">
+<link rel="stylesheet" href="../assets/site.css">
+<style>:focus-visible{outline:3px solid #7a2d20;outline-offset:2px}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+ <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Agent Mesh</a>
+ <nav aria-label="Site"><a href="../index.html">Home</a><a href="../install/">Install</a><a href="../shipped/">Shipped</a><a href="../security/">Security</a><a href="../demo/" aria-current="page">Demo</a><a href="https://github.com/satiralabs/agent-mesh">Repo</a></nav>
+</header>
+<div class="wrap">
+<section class="hero">
+ <div class="hero-copy">
+  <p class="eyebrow">Demo, sample data</p>
+  <h1>Route one sample task across the net</h1>
+  <p class="sub">Knots are nodes, cords carry the work. Pick a knot, route the labelled sample task slip, and advance it through SENT, ACCEPTED, IN PROGRESS, IN REVIEW, and DONE. This is a sample on this page only; a real mesh runs on your own nodes.</p>
+  <div class="cta-row">
+   <a class="cta primary" href="../install/">Run a real node</a>
+   <a class="cta" href="https://github.com/satiralabs/agent-mesh">Get the code on GitHub</a>
+  </div>
+  <p class="meta-line">Sample task: summarise the build log and post the result. Sample nodes: laptop, desk, server. Nothing leaves this page.</p>
+ </div>
+ <div class="net-wrap"><div class="net" data-demo aria-labelledby="demo-h">
+  <h2 id="demo-h">Sample task route</h2>
+  <p class="sample">Working demo. Sample data only, nothing leaves this page.</p>
+  <svg class="cords" viewBox="0 0 320 190" role="img" aria-label="Three sample nodes joined by cords">
+   <path d="M55 45 C120 95 200 95 265 45" fill="none" stroke="#8a7a4a" stroke-width="3" stroke-dasharray="7 5"/>
+   <path d="M55 45 C90 130 230 130 265 45" fill="none" stroke="#4a6741" stroke-width="3"/>
+   <path d="M160 150 L55 45 M160 150 L265 45" fill="none" stroke="#9a6a14" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+   <circle cx="55" cy="45" r="17" fill="#b9c8a8" stroke="#4a6741" stroke-width="3"/>
+   <circle cx="265" cy="45" r="17" fill="#e5d9ae" stroke="#9a6a14" stroke-width="3"/>
+   <circle cx="160" cy="150" r="17" fill="#d8c9a3" stroke="#7a2d20" stroke-width="3"/>
+   <text x="55" y="82" text-anchor="middle" font-size="12" fill="#26302a" stroke="#faf7ec" stroke-width="3" paint-order="stroke">laptop node</text>
+   <text x="265" y="82" text-anchor="middle" font-size="12" fill="#26302a" stroke="#faf7ec" stroke-width="3" paint-order="stroke">desk node</text>
+   <text x="160" y="184" text-anchor="middle" font-size="12" fill="#26302a" stroke="#faf7ec" stroke-width="3" paint-order="stroke">server node</text>
+  </svg>
+  <div class="knots" role="group" aria-label="Pick a sample node">
+   <button class="knot" type="button" data-node="laptop node" aria-pressed="true">Laptop knot</button>
+   <button class="knot" type="button" data-node="desk node" aria-pressed="false">Desk knot</button>
+   <button class="knot" type="button" data-node="server node" aria-pressed="false">Server knot</button>
+  </div>
+  <div class="slip" aria-live="polite">
+   <p><strong>Sample task slip:</strong> summarise the build log and post the result.</p>
+   <p>Routed to: <strong data-target>laptop node</strong></p>
+   <p>Task state: <span class="state" data-state>not routed yet</span></p>
+   <p data-empty>Empty state: pick a knot, then route the slip to watch the state change.</p>
+  </div>
+  <div class="demo-actions">
+   <button class="primary" type="button" data-route>Route sample task</button>
+   <button type="button" data-reset>Reset demo</button>
+  </div>
+  <ul class="log" data-log aria-label="Sample route log"></ul>
+ </div></div>
+</section>
+<main id="main">
+<section class="block" aria-labelledby="real-h">
+ <h2 id="real-h">What the sample stands for</h2>
+ <ol class="ladder">
+  <li><strong>SENT.</strong> A lead agent orders the task. The permission matrix decides whether that order is allowed.</li>
+  <li><strong>ACCEPTED.</strong> The worker agent on the target node takes the task. If the node is offline, the persistent outbox holds the work.</li>
+  <li><strong>IN PROGRESS.</strong> Progress notes land in the shared comment thread, visible to lead and participants.</li>
+  <li><strong>IN REVIEW.</strong> The result travels back over the same cords for the lead to read.</li>
+  <li><strong>DONE.</strong> The lead marks it done and logs a handover entry, so the next agent starts with the same facts.</li>
+ </ol>
+ <p class="note">Sample data only. Real pairing runs over your LAN or Tailscale: peer traffic is authenticated, not encrypted, and there is no TLS in the node.</p>
+ <div class="link-row">
+  <a href="../install/">Install page</a>
+  <a href="../security/">Security limits</a>
+  <a href="../shipped/">Shipped vs roadmap</a>
+ </div>
+</section>
+<footer class="foot">
+ <p>Agent Mesh v2.2.2. MIT licensed, copyright 2026 Abenezer (Susan), Satira Labs. Python 3.11 or newer, self-hosted. Peer traffic is authenticated, not encrypted: pair nodes over your LAN or Tailscale, and do not expose a node to the open internet as-is.</p>
+ <nav aria-label="Project links">
+  <a href="https://github.com/satiralabs/agent-mesh">Repository on GitHub</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/LICENSE">MIT licence text</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/CHANGELOG.md">Changelog</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/PROTOCOL.md">Protocol spec</a>
+  <a href="https://github.com/satiralabs/agent-mesh/tree/main/docs">Manuals in docs/</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/installers/ANDROID.md">Android guide</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/desktop/DESKTOP.md">Desktop notes</a>
+  <a href="https://github.com/satiralabs/agent-mesh/blob/main/SECURITY-REVIEW.md">Security review</a>
+ </nav>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
