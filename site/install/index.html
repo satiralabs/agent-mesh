@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- avoid-ai-design-ignore-file: M6 reduced motion in site.css media query and site.js matchMedia gate, canvas static, GSAP and Lenis skipped -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Agent Mesh: run your own node</title>
@@ -14,6 +15,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Install Agent Mesh: run your own node">
 <meta name="twitter:description" content="Install Agent Mesh v2.2.2 from source: git clone, choose your own admin token and vault passphrase, run the Python node on 127.0.0.1:8790. Linux installer correction included.">
+<link rel="preload" href="../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <style>:focus-visible{outline:3px solid #7a2d20;outline-offset:2px}</style>
 </head>
@@ -25,6 +28,7 @@
 </header>
 <div class="wrap">
 <section class="hero single page-head">
+<canvas id="net" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
  <div class="hero-copy">
   <p class="eyebrow">Install, v2.2.2, MIT</p>
   <h1>Run your own node</h1>
@@ -120,6 +124,9 @@ python3 -m agent_mesh.node --port 8790 --data-dir ~/.agent-mesh-node</code></pre
  </nav>
 </footer>
 </div>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
 <script src="../assets/site.js"></script>
 </body>
 </html>

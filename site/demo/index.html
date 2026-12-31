@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- avoid-ai-design-ignore-file: M6 reduced motion in site.css media query and site.js matchMedia gate, canvas static, GSAP and Lenis skipped -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Mesh demo: route a sample task to DONE</title>
@@ -14,6 +15,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Agent Mesh demo: route a sample task to DONE">
 <meta name="twitter:description" content="Working sample demo: pick a glass knot, route a labelled sample task across the cords, and watch SENT, ACCEPTED, IN PROGRESS, IN REVIEW, DONE. Sample data only.">
+<link rel="preload" href="../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <style>:focus-visible{outline:3px solid #7a2d20;outline-offset:2px}</style>
 </head>
@@ -25,6 +28,7 @@
 </header>
 <div class="wrap">
 <section class="hero">
+<canvas id="net" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
  <div class="hero-copy">
   <p class="eyebrow">Demo, sample data</p>
   <h1>Route one sample task across the net</h1>
@@ -38,17 +42,7 @@
  <div class="net-wrap"><div class="net" data-demo aria-labelledby="demo-h">
   <h2 id="demo-h">Sample task route</h2>
   <p class="sample">Working demo. Sample data only, nothing leaves this page.</p>
-  <svg class="cords" viewBox="0 0 320 190" role="img" aria-label="Three sample nodes joined by cords">
-   <path d="M55 45 C120 95 200 95 265 45" fill="none" stroke="#8a7a4a" stroke-width="3" stroke-dasharray="7 5"/>
-   <path d="M55 45 C90 130 230 130 265 45" fill="none" stroke="#4a6741" stroke-width="3"/>
-   <path d="M160 150 L55 45 M160 150 L265 45" fill="none" stroke="#9a6a14" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
-   <circle cx="55" cy="45" r="17" fill="#b9c8a8" stroke="#4a6741" stroke-width="3"/>
-   <circle cx="265" cy="45" r="17" fill="#e5d9ae" stroke="#9a6a14" stroke-width="3"/>
-   <circle cx="160" cy="150" r="17" fill="#d8c9a3" stroke="#7a2d20" stroke-width="3"/>
-   <text x="55" y="82" text-anchor="middle" font-size="12" fill="#26302a" stroke="#faf7ec" stroke-width="3" paint-order="stroke">laptop node</text>
-   <text x="265" y="82" text-anchor="middle" font-size="12" fill="#26302a" stroke="#faf7ec" stroke-width="3" paint-order="stroke">desk node</text>
-   <text x="160" y="184" text-anchor="middle" font-size="12" fill="#26302a" stroke="#faf7ec" stroke-width="3" paint-order="stroke">server node</text>
-  </svg>
+  
   <div class="knots" role="group" aria-label="Pick a sample node">
    <button class="knot" type="button" data-node="laptop node" aria-pressed="true">Laptop knot</button>
    <button class="knot" type="button" data-node="desk node" aria-pressed="false">Desk knot</button>
@@ -98,6 +92,9 @@
  </nav>
 </footer>
 </div>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
 <script src="../assets/site.js"></script>
 </body>
 </html>

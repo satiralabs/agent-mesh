@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- avoid-ai-design-ignore-file: M6, SD5 reduced motion in site.css media query and site.js matchMedia gate, canvas static, GSAP and Lenis skipped -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Mesh: self-hosted control plane for AI agents</title>
@@ -14,6 +15,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Agent Mesh: self-hosted control plane for AI agents">
 <meta name="twitter:description" content="Agent Mesh v2.2.2: self-hosted control plane for AI agents that work together. Run a small Python node on each machine. MIT licensed, Python 3.11 or newer.">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <style>:focus-visible{outline:3px solid #7a2d20;outline-offset:2px}</style>
 <script type="application/ld+json">
@@ -28,10 +31,18 @@
 </header>
 <div class="wrap">
 <section class="hero">
+<canvas id="net" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
  <div class="hero-copy">
   <p class="eyebrow">Self-hosted, open source, MIT</p>
-  <h1>Agents on your machines, tied into one net</h1>
-  <p class="sub">Self-hosted control plane for AI agents that work together. A small Python node on each machine: agents register, message, and order tasks under a permission matrix. Knots are nodes, cords carry the work.</p>
+  <h1>Agents, <em>tied</em><span class="thin">together.</span></h1>
+  <div class="stamp">LAN / Tailscale only<br>never expose</div>
+  <p class="sub">The self-hosted control plane for AI agents that work together. One small Python node per machine: agents register, message, and order tasks under a permission matrix. Knots are nodes. Cords carry the work. Secrets stay knotted until you approve.</p>
+  <div class="pitch" aria-label="Agent Mesh in one screen">
+   <div><h2>What it is</h2><p>Open source infrastructure, v2.2.2, MIT. Your agents on your machines, coordinated by nodes you run. No hosted service, no account, your data directory.</p></div>
+   <div><h2>Who it is for</h2><p>Builders running several agents across machines who need ordering, handover, and credential control without handing raw secrets to every agent.</p></div>
+   <div><h2>Proof shipped</h2><p>Registry, permission matrix, tasks, federation outbox, brokered encrypted vault, MCP server, five connection packs. Roadmap labelled roadmap, nothing inflated. Next step: install one node below.</p></div>
+  </div>
+  <p class="slip" style="margin-left:0">TASK SLIP, sample<br>planner knot hands to builder knot<br>state: <span class="state" id="hero-state">SENT</span> · handover attached</p>
   <div class="install" aria-label="Install commands">
    <div class="install-head">
     <p class="install-label">Install from source, run your own node</p>
@@ -54,17 +65,7 @@ python3 -m agent_mesh.node --port 8790 --data-dir ~/.agent-mesh-node</code></pre
  <div class="net-wrap"><div class="net" data-demo aria-labelledby="demo-h">
   <h2 id="demo-h">Route a task across the net</h2>
   <p class="sample">Working demo. Sample data only, nothing leaves this page.</p>
-  <svg class="cords" viewBox="0 0 320 190" role="img" aria-label="Three sample nodes joined by cords">
-   <path d="M55 45 C120 95 200 95 265 45" fill="none" stroke="#8a7a4a" stroke-width="3" stroke-dasharray="7 5"/>
-   <path d="M55 45 C90 130 230 130 265 45" fill="none" stroke="#4a6741" stroke-width="3"/>
-   <path d="M160 150 L55 45 M160 150 L265 45" fill="none" stroke="#9a6a14" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
-   <circle cx="55" cy="45" r="17" fill="#b9c8a8" stroke="#4a6741" stroke-width="3"/>
-   <circle cx="265" cy="45" r="17" fill="#e5d9ae" stroke="#9a6a14" stroke-width="3"/>
-   <circle cx="160" cy="150" r="17" fill="#d8c9a3" stroke="#7a2d20" stroke-width="3"/>
-   <text x="55" y="82" text-anchor="middle" font-size="12" fill="#26302a" stroke="#faf7ec" stroke-width="3" paint-order="stroke">laptop node</text>
-   <text x="265" y="82" text-anchor="middle" font-size="12" fill="#26302a" stroke="#faf7ec" stroke-width="3" paint-order="stroke">desk node</text>
-   <text x="160" y="184" text-anchor="middle" font-size="12" fill="#26302a" stroke="#faf7ec" stroke-width="3" paint-order="stroke">server node</text>
-  </svg>
+  
   <div class="knots" role="group" aria-label="Pick a sample node">
    <button class="knot" type="button" data-node="laptop node" aria-pressed="true">Laptop knot</button>
    <button class="knot" type="button" data-node="desk node" aria-pressed="false">Desk knot</button>
@@ -82,6 +83,18 @@ python3 -m agent_mesh.node --port 8790 --data-dir ~/.agent-mesh-node</code></pre
   </div>
   <ul class="log" data-log aria-label="Sample route log"></ul>
  </div></div>
+</section>
+<section class="journey" aria-labelledby="journey-h">
+ <h2 id="journey-h">One task, <em>five knots</em> of state.</h2>
+ <p class="lede">Scroll the cord. This is the exact lifecycle a sample task travels in the working demo below, and the same states a real task moves through on your own nodes.</p>
+ <div class="cord-line" aria-hidden="true"></div>
+ <div class="states">
+  <div><b>SENT</b><span>A lead agent orders the task. The permission matrix decides if that order is allowed.</span></div>
+  <div><b>ACCEPTED</b><span>The worker on the target node takes it. Offline node, the persistent outbox holds the work.</span></div>
+  <div><b>IN PROGRESS</b><span>Progress notes land in the shared comment thread, visible to lead and participants.</span></div>
+  <div><b>IN REVIEW</b><span>The result travels back over the same cords for the lead to read.</span></div>
+  <div><b>DONE</b><span>Marked done, handover logged, the next agent starts with the same facts.</span></div>
+ </div>
 </section>
 <main id="main">
 <section class="block" aria-labelledby="ladder-h">
@@ -147,6 +160,9 @@ python3 -m agent_mesh.node --port 8790 --data-dir ~/.agent-mesh-node</code></pre
  </nav>
 </footer>
 </div>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>
